@@ -1,34 +1,29 @@
 import "./App.css";
-import logo from "./logo.svg";
-
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <div className="page">
+    <BrowserRouter>
+      <div className="page">
 
-      <header className='header'>
-        <img src={logo} alt="RecruitSeam" />
+        <header className="header">
+          <img src="/logo.svg" alt="RecruitSeam" />
 
-        <nav className="nav">
-          <a href='#'>Home</a>
-          <a href='#'>About us</a>
-          <a href='#'>Services</a>
-          <a href='#'>Contact us</a>
-        </nav>
-      </header>
-  <section className="hero">
-    <div className="hero-content">
-      <h1>Connecting talent with opportunity</h1>
+          <nav className="nav">
+            <Link to="/">Home</Link>
+            <Link to="/contact">Contact us</Link>
+          </nav>
+        </header>
 
-      <p>
-        We help companies find the right candidates quickly and efficiently,
-        and help professionals find their next career step.
-      </p>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
 
-      <button>Contact us</button>
-    </div>
-  </section>
       </div>
+    </BrowserRouter>
   );
 }
 
